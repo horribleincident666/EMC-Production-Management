@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMC Production Command Center</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginView" class="login-shell">
+    <div class="rig-bg"><span></span><span></span><span></span><span></span></div>
+    <section class="login-card">
+      <img src="emc-logo.jpg" alt="European Mud Company logo" class="login-logo">
+      <p class="eyebrow">Protected EMC India manufacturing interface</p>
+      <h1>Production Command Center</h1>
+      <label>Your name<input id="loginName" autocomplete="name" placeholder="Enter full name"></label>
+      <label>Password<input id="loginPassword" type="password" placeholder="Password"></label>
+      <button id="loginBtn">Enter secure link</button>
+      <a class="recovery" href="mailto:subratadutta66666@gmail.com?subject=EMC%20password%20recovery&body=Please%20help%20me%20recover%20access%20to%20the%20EMC%20Production%20Command%20Center.">Forgot password? Email recovery</a>
+      <p id="loginError" class="error"></p>
+    </section>
+  </div>
+
+  <main id="appView" class="app hidden">
+    <aside class="side">
+      <img src="emc-logo.jpg" alt="EMC logo" class="logo">
+      <div>
+        <h2>EMC Console</h2>
+        <p id="userBadge">Signed in</p>
+      </div>
+      <nav id="nav"></nav>
+      <div class="signature">Created by <strong>Subrata Dutta</strong><br><span>Admin and interface creator</span></div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">EMC production management</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <input id="masterSearch" placeholder="Master search">
+          <span id="onlineUsers" class="online-pill"></span>
+          <button id="exportBtn" class="ghost">Download Excel report</button>
+          <button id="logoutBtn" class="ghost">Logout</button>
+        </div>
+      </header>
+      <div id="masterSearchResults" class="search-results hidden"></div>
+
+      <section id="dashboard" class="page active">
+        <div id="skmNotice" class="notice general-notice"></div>
+        <div class="metrics">
+          <article><span>Total closing stock of raw material</span><strong id="metricStock">0 kg</strong></article>
+          <article><span>Materials below 1000 kg</span><strong id="metricLow">0</strong></article>
+          <article><span>Machines needing attention</span><strong id="metricMachines">0</strong></article>
+          <article><span>Open suggestions</span><strong id="metricIdeas">0</strong></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel wide">
+            <div class="panel-head"><h3>Production Calendar</h3><input id="dashDate" type="date"></div>
+            <div id="dashSummary" class="summary-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Online Now</h3></div>
+            <div id="onlineList" class="chips"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Recent Audit Trail</h3></div>
+            <div id="recentAudit" class="mini-log"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Today's Major Activities</h3></div>
+            <div id="dashTodayActivity" class="summary-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>Tomorrow's Plan Broadcast</h3></div>
+            <div id="dashTomorrowPlan" class="summary-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="notification" class="page">
+        <section class="panel">
+          <h3>General Notification Bar</h3>
+          <textarea id="skmText" rows="5"></textarea>
+          <button id="saveSkmBtn">Publish highlighted notification</button>
+          <div id="readReceipts" class="mini-log"></div>
+        </section>
+      </section>
+
+      <section id="production" class="page">
+        <div class="toolbar">
+          <select id="machineSelect"></select>
+          <button id="addMachineBtn">Add machinery</button>
+          <button id="saveMachineBtn">Save machine library</button>
+        </div>
+        <div class="machine-grid">
+          <section class="panel machine-main">
+            <h3>Machinery Library</h3>
+            <div id="machineLibrary"></div>
+          </section>
+          <section class="panel wide-panel">
+            <div class="panel-head"><h3>Breakdown History</h3><button id="addBreakdownBtn">Add breakdown</button></div>
+            <div id="breakdownHistory"></div>
+          </section>
+          <section class="panel wide-panel">
+            <div class="panel-head"><h3>Spare List</h3><button id="addSpareBtn">Add spare part</button></div>
+            <div class="table-wrap compact-wrap"><table id="spareParts"></table></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="stock" class="page">
+        <div class="toolbar">
+          <input id="stockDate" type="date">
+          <select id="stockCategory"></select>
+          <button id="addVariantBtn">Add new variant</button>
+          <button id="saveStockBtn">Save stock</button>
+        </div>
+        <div class="table-wrap"><table id="stockTable"></table></div>
+      </section>
+
+      <section id="formulation" class="page">
+        <div class="toolbar">
+          <span class="toolbar-label">Which product do you want to manufacture or formulate?</span>
+          <select id="productSelect"></select>
+          <button id="addProductBtn">Add product</button>
+          <button id="addBlendMaterialBtn">Add component column</button>
+          <button id="addMeshTopBtn">Add mesh row</button>
+          <button id="autoBlendBtn">Auto suggest blend</button>
+          <button id="saveFormulationBtn">Save formulation</button>
+          <button id="exportFormulationBtn">Export formulation Excel</button>
+        </div>
+        <section class="panel">
+          <div class="panel-head"><h3 id="formulationTitle">Formulation</h3><span id="blendScore"></span></div>
+          <div id="formulationMeta" class="inline-grid"></div>
+          <div class="table-wrap formulation-wrap"><table id="formulationTable" class="formulation-table"></table></div>
+        </section>
+      </section>
+
+      <section id="activity" class="page">
+        <div class="toolbar">
+          <input id="activityDate" type="date">
+          <button id="addActivityRowBtn">Add activity row</button>
+          <button id="saveActivityBtn">Save activity log</button>
+        </div>
+        <section class="panel">
+          <h3>Activity Log</h3>
+          <div id="activitySlots"></div>
+        </section>
+      </section>
+
+      <section id="tomorrow" class="page">
+        <div class="toolbar">
+          <input id="planDate" type="date">
+          <button id="addPlanRowBtn">Add tomorrow plan row</button>
+          <button id="savePlanBtn">Save tomorrow's plan</button>
+        </div>
+        <section class="panel">
+          <h3>Tomorrow's Plan</h3>
+          <div id="planSlots"></div>
+        </section>
+      </section>
+
+      <section id="ideas" class="page">
+        <div class="toolbar">
+          <button id="addIdeaBtn">Add suggestion / approval item</button>
+          <button id="saveIdeasBtn">Save suggestions</button>
+        </div>
+        <div class="table-wrap"><table id="ideasTable" class="suggestions-table"></table></div>
+      </section>
+
+      <section id="grn" class="page">
+        <div class="toolbar">
+          <button id="addGrnBtn">Add GRN row</button>
+          <button id="saveGrnBtn">Save GRN</button>
+        </div>
+        <div class="table-wrap"><table id="grnTable"></table></div>
+      </section>
+
+      <section id="mesh" class="page">
+        <section class="panel">
+          <h3>Mesh to Micron Data</h3>
+          <div class="table-wrap"><table id="meshTable"></table></div>
+        </section>
+      </section>
+
+      <section id="audit" class="page">
+        <div class="toolbar">
+          <select id="auditFilter"><option value="">All actions</option><option>save</option><option>add</option><option>delete</option><option>login</option></select>
+          <button id="clearSearchBtn">Clear search</button>
+        </div>
+        <div id="auditLog" class="audit-log"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
